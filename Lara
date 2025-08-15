@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Interativo de Teste</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        .painel {
+            width: 400px;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: background-color 0.5s ease;
+        }
+        h1 {
+            color: #333;
+        }
+        button {
+            padding: 10px 20px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007BFF;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="painel" id="meuPainel">
+        <h1>Meu Painel de Teste</h1>
+        <p>Clique no botão abaixo para mudar a cor de fundo do painel.</p>
+        <button id="botaoMudarCor">Mudar Cor</button>
+    </div>
+
+    <script>
+        // Seleciona o elemento do painel e do botão pelo ID
+        const painel = document.getElementById('meuPainel');
+        const botao = document.getElementById('botaoMudarCor');
+
+        // Cria uma lista de cores para alternar
+        const cores = ['#ffffff', '#e6f7ff', '#f9e6ff', '#f9ffe6'];
+        let corAtual = 0;
+
+        // Adiciona um "ouvinte de evento" de clique no botão
+        botao.addEventListener('click', () => {
+            // Muda para a próxima cor na lista
+            corAtual = (corAtual + 1) % cores.length;
+            painel.style.backgroundColor = cores[corAtual];
+        });
+    </script>
+
+</body>
+</html>
